@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XXVIII Staffetta Telethon 24x1 Ora — Udine 2026 | Statistiche &amp; Classifiche</title>
+  <meta name="description" content="Statistiche complete, classifiche, schede squadra, schede individuali e confronto tra squadre della XXVIII Staffetta Telethon 24x1 Ora di Udine (5–6 dicembre 2026)." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    .font-mono-num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .custom-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    #heatmapTooltip { pointer-events: none; transition: opacity 0.12s ease; }
+    #toastNotification { transition: opacity 0.2s ease, transform 0.2s ease; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background-color: #ffffff !important; }
+      .no-print { display: none !important; }
+      .print-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       HEADER WITH GLOBAL SEARCH
+  ========================================================== -->
+  <header class="bg-[#0f172a] text-white border-b border-slate-800 relative">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500/15 blur-3xl"></div>
+      <div class="absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 relative z-20">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-400/25 text-blue-300 text-[11px] font-semibold tracking-wider uppercase mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Udine · 5–6 dicembre 2026 · Dati ufficiali ENDU
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+            XXVIII Staffetta Telethon <span class="text-amber-400">24×1 Ora</span>
+          </h1>
+          <p id="headerSubtitle" class="mt-1 text-xs sm:text-sm text-slate-300 font-medium">
+            Caricamento dati in corso...
+          </p>
+        </div>
+
+        <!-- Global Search + Print -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 no-print lg:w-[460px]">
+          <div class="relative flex-1" id="globalSearchWrapper">
+            <label for="globalSearchInput" class="sr-only">Cerca squadra, pettorale o corridore</label>
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+            <input
+              id="globalSearchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Cerca squadra, pettorale o corridore"
+              class="w-full rounded-xl border border-white/15 bg-white/10 pl-10 pr-9 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-slate-900/90 transition-all"
+            />
+            <button
+              id="globalSearchClear"
+              type="button"
+              aria-label="Pulisci ricerca"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div
+              id="globalSearchDropdown"
+              class="hidden absolute left-0 right-0 mt-2 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50 max-h-96 overflow-y-auto custom-scroll"
+            ></div>
+          </div>
+
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-sm shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+            Stampa
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading Overlay -->
+  <div id="loadingBanner" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+    <div class="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm text-sm font-semibold text-slate-700">
+      <svg class="w-5 h-5 animate-spin text-blue-600" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+      Caricamento delle 1.102 squadre e 25.140 frazioni Telethon 2026...
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTAINER (HIDDEN UNTIL LOADED)
+  ========================================================== -->
+  <main id="appMain" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+
+    <!-- GLOBAL KPI BAR -->
+    <section id="globalKpiBar" aria-label="KPI globali Telethon" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5"></section>
+
+    <!-- MAIN 6-TAB NAVIGATION -->
+    <nav class="no-print bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5" role="tablist">
+      <button type="button" data-tab="squadre" class="main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-[#0f172a] text-white shadow-sm">
+        Squadre
+      </button>
+      <button type="button" data-tab="corridori" class="main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+        Frazionisti
+      </button>
+      <button type="button" data-tab="dettaglio" class="main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+        Scheda Squadra
+      </button>
+      <button type="button" data-tab="corridore" class="main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+        Scheda Atleta
+      </button>
+      <button type="button" data-tab="confronto" class="main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+        Confronta Squadre
+      </button>
+      <button type="button" data-tab="solo24" class="main-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+        1×24h Solo
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         TAB 1: PANORAMICA & CLASSIFICA SQUADRE
+    ========================================================== -->
+    <div id="tab-squadre" class="tab-panel space-y-6">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="print-card lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900">Andamento Globale 24 Ore</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Media oraria (km/h) e frazionisti in pista ora per ora su tutta la manifestazione.</p>
+          <div class="relative w-full h-64 sm:h-72 mt-4">
+            <canvas id="global24hChart"></canvas>
+          </div>
+        </div>
+
+        <div class="print-card lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900">Distribuzione Squadre per Km</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Quante squadre hanno concluso in ciascuna fascia chilometrica.</p>
+          <div class="relative w-full h-64 sm:h-72 mt-4">
+            <canvas id="teamDistChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Classifica Generale Squadre</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tutte le 1.102 squadre classificate. Clicca su una squadra per aprire la sua scheda dettagliata.</p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <div class="relative w-full sm:w-72">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+              <input id="teamsTableSearch" type="text" placeholder="Filtra per nome o pettorale..." class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3 font-semibold">Pos</th>
+                <th class="py-3 px-3 font-semibold">Pett.</th>
+                <th class="py-3 px-3 font-semibold">Squadra</th>
+                <th class="py-3 px-3 font-semibold text-right">Giri</th>
+                <th class="py-3 px-3 font-semibold text-right">Km Totali</th>
+                <th class="py-3 px-3 font-semibold text-right">Media</th>
+                <th class="py-3 px-3 font-semibold text-right">Passo</th>
+                <th class="py-3 px-3 font-semibold text-right">Top %</th>
+              </tr>
+            </thead>
+            <tbody id="teamsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div id="teamsPagination" class="mt-4 flex items-center justify-between text-xs text-slate-600 no-print"></div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: CLASSIFICA FRAZIONISTI
+    ========================================================== -->
+    <div id="tab-corridori" class="tab-panel hidden space-y-6">
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Classifica Frazionisti</h2>
+            <p id="runnersSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">Tutte le 25.140 singole frazioni da 1 ora. Clicca un atleta per la scheda individuale.</p>
+          </div>
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start lg:self-auto no-print">
+            <button id="btnModeSlots" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer">
+              Singole Frazioni (1h)
+            </button>
+            <button id="btnModeAthletes" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+              Totale per Atleta
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-5 no-print">
+          <div class="sm:col-span-5 relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+            <input id="runnersSearchInput" type="text" placeholder="Cerca nome, squadra o pettorale..." class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white" />
+          </div>
+          <div class="sm:col-span-3">
+            <select id="runnersHourFilter" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+              <option value="all">Tutte le 24 ore</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <select id="runnersSexFilter" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+              <option value="all">Tutti (M/F)</option>
+              <option value="M">Uomini (M)</option>
+              <option value="F">Donne (F)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 flex items-center justify-end">
+            <span id="runnersCountBadge" class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full"></span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3 font-semibold">#</th>
+                <th class="py-3 px-3 font-semibold">Atleta</th>
+                <th class="py-3 px-3 font-semibold">Squadra</th>
+                <th class="py-3 px-3 font-semibold">Frazioni (Orario)</th>
+                <th class="py-3 px-3 font-semibold text-right">Giri</th>
+                <th class="py-3 px-3 font-semibold text-right">Km</th>
+                <th class="py-3 px-3 font-semibold text-right">Passo</th>
+              </tr>
+            </thead>
+            <tbody id="runnersTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div id="runnersPagination" class="mt-4 flex items-center justify-between text-xs text-slate-600 no-print"></div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 3: SCHEDA SQUADRA
+    ========================================================== -->
+    <div id="tab-dettaglio" class="tab-panel hidden space-y-6">
+      <section class="no-print bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-md" id="teamPickerWrapper">
+          <input id="teamPickerInput" type="text" autocomplete="off" placeholder="Cambia squadra (nome o pettorale)..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white" />
+          <div id="teamPickerDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white rounded-xl shadow-xl border border-slate-200 max-h-72 overflow-y-auto z-40 custom-scroll"></div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="addTeamToCompareBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition-colors cursor-pointer">
+            + Confronta
+          </button>
+          <button id="copyTeamLinkBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+            Copia link squadra
+          </button>
+        </div>
+      </section>
+
+      <section id="teamHeroCard" class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm"></section>
+      <section id="teamDetailKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></section>
+
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <h2 id="teamDetail24hTitle" class="text-lg font-bold text-slate-900">Andamento 24 Ore vs Media Telethon</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Barre = km della squadra; linea arancione = media globale di tutte le squadre in quell'ora. Clicca una barra per la scheda atleta.</p>
+        <div class="relative w-full h-72 sm:h-80 mt-4">
+          <canvas id="teamDetail24hChart"></canvas>
+        </div>
+      </section>
+
+      <section id="teamDetailBlocksCard" class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm"></section>
+
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <h2 id="teamDetailTableTitle" class="text-lg font-bold text-slate-900 mb-3">Frazionisti della Squadra</h2>
+        <div class="overflow-x-auto custom-scroll border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-3 font-semibold">Pos</th>
+                <th class="py-2.5 px-3 font-semibold">Atleta</th>
+                <th class="py-2.5 px-3 font-semibold">Frazioni (Orari)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Giri</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Km Totali</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Passo</th>
+                <th class="py-2.5 px-3 font-semibold text-right">% Squadra</th>
+              </tr>
+            </thead>
+            <tbody id="teamDetailTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 4: SCHEDA ATLETA
+    ========================================================== -->
+    <div id="tab-corridore" class="tab-panel hidden space-y-6">
+      <section class="no-print bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-xs text-slate-500">Usa la barra di ricerca in alto per cercare qualsiasi atleta della Telethon.</p>
+        <button id="copyRunnerLinkBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0 self-start sm:self-auto">
+          Copia link scheda atleta
+        </button>
+      </section>
+
+      <section id="runnerHeroCard" class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm"></section>
+      <section id="runnerKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="print-card lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Confronto con le Medie</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Velocità oraria (km/h) rispetto alla tua squadra e alla media globale Telethon.</p>
+          </div>
+          <div class="relative w-full h-64 mt-4">
+            <canvas id="runnerBenchmarkChart"></canvas>
+          </div>
+        </div>
+
+        <div id="runnerHourLeaderboard" class="print-card lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4"></div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 5: CONFRONTA SQUADRE (MULTI-TEAM COMPARATOR)
+    ========================================================== -->
+    <div id="tab-confronto" class="tab-panel hidden space-y-6">
+      <section class="no-print bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Confronta fino a 6 Squadre</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Seleziona qualsiasi combinazione di squadre per confrontarle ora per ora.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="presetTop5Btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">Top 5 Assolute</button>
+            <button type="button" id="presetAnestethonBtn" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold cursor-pointer">Gruppo Anestethon (6)</button>
+            <button type="button" id="copyCompareLinkBtn" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">Copia link confronto</button>
+          </div>
+        </div>
+
+        <div class="relative max-w-md" id="comparePickerWrapper">
+          <input id="comparePickerInput" type="text" autocomplete="off" placeholder="Aggiungi una squadra al confronto (nome o pettorale)..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white" />
+          <div id="comparePickerDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white rounded-xl shadow-xl border border-slate-200 max-h-72 overflow-y-auto z-40 custom-scroll"></div>
+        </div>
+
+        <div id="compareSelectedPills" class="flex flex-wrap gap-2"></div>
+      </section>
+
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Tabella Comparativa</h3>
+        <div class="overflow-x-auto custom-scroll border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-3 font-semibold">Squadra</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Pos. Telethon</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Km Totali</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Distacco</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Giri</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Passo</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Over 10k</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Dev. Std</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h3 class="text-lg font-bold text-slate-900">Andamento 24 Ore Comparato</h3>
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start no-print">
+            <button id="btnCompareCum" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer">Km Cumulati</button>
+            <button id="btnCompareHr" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Km Orari</button>
+          </div>
+        </div>
+        <div class="relative w-full h-80 sm:h-96">
+          <canvas id="compare24hChart"></canvas>
+        </div>
+      </section>
+
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 mb-3">Heatmap Oraria</h3>
+        <div class="overflow-x-auto custom-scroll pb-2">
+          <table id="compareHeatmapTable" class="w-full border-separate border-spacing-1 text-center select-none min-w-[1040px]"></table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 6: 1x24H INDIVIDUALE (SOLO)
+    ========================================================== -->
+    <div id="tab-solo24" class="tab-panel hidden space-y-6">
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Telethon Individuale — 1×24 Ore</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Classifica ufficiale dei 53 ultramaratoneti che hanno affrontato le 24 ore in solitaria.</p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <input id="soloSearchInput" type="text" placeholder="Cerca atleta o squadra..." class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white" />
+            <select id="soloSexFilter" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700">
+              <option value="all">M/F</option>
+              <option value="M">M</option>
+              <option value="F">F</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3 font-semibold">Pos</th>
+                <th class="py-3 px-3 font-semibold">Pett.</th>
+                <th class="py-3 px-3 font-semibold">Atleta</th>
+                <th class="py-3 px-3 font-semibold">Squadra / Società</th>
+                <th class="py-3 px-3 font-semibold text-right">Giri</th>
+                <th class="py-3 px-3 font-semibold text-right">Km Totali</th>
+                <th class="py-3 px-3 font-semibold text-right">Media</th>
+              </tr>
+            </thead>
+            <tbody id="soloTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <div id="heatmapTooltip" class="fixed z-50 hidden bg-[#0f172a] text-white text-xs rounded-xl px-3.5 py-2.5 shadow-xl border border-slate-700 max-w-xs"></div>
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden opacity-0 translate-y-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
+      <p><strong class="text-slate-700">Fonte:</strong> ENDU, classifiche ufficiali XXVIII Staffetta Telethon 24x1 Ora, Udine (agg. 08/12/2026).</p>
+      <p class="text-slate-400">Partenza sabato 5 dicembre ore 15:00 · Arrivo domenica 6 dicembre ore 15:00.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT APPLICATION
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const TIME_SLOTS = {
+        1: "15-16",  2: "16-17",  3: "17-18",  4: "18-19",  5: "19-20",  6: "20-21",
+        7: "21-22",  8: "22-23",  9: "23-00", 10: "00-01", 11: "01-02", 12: "02-03",
+        13: "03-04", 14: "04-05", 15: "05-06", 16: "06-07", 17: "07-08", 18: "08-09",
+        19: "09-10", 20: "10-11", 21: "11-12", 22: "12-13", 23: "13-14", 24: "14-15"
+      };
+      const NIGHT_HOURS = new Set([7, 8, 9, 10, 11, 12, 13, 14, 15]);
+      const BLOCKS_6H = [
+        { label: "15-21 (Pom/Sera)", frazioni: [1, 2, 3, 4, 5, 6] },
+        { label: "21-03 (Notte)",    frazioni: [7, 8, 9, 10, 11, 12] },
+        { label: "03-09 (Alba)",     frazioni: [13, 14, 15, 16, 17, 18] },
+        { label: "09-15 (Matt/Fin)", frazioni: [19, 20, 21, 22, 23, 24] }
+      ];
+      const COMPARE_COLORS = ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444', '#06b6d4'];
+
+      // Data store (populated on load)
+      let DB = {
+        meta: null,
+        teams: [],          // { id, pos, name, giri, km, searchStr, slotsByHour }
+        teamById: new Map(),
+        slots: [],          // { hour, pos, teamId, teamName, name, sex, giri, km, key, searchStr }
+        slotsByHour: Array.from({ length: 25 }, () => []),
+        athletes: [],       // aggregated per (teamId, name): { key, teamId, teamName, name, sex, giri, km, frazioni, slots, searchStr }
+        athleteByKey: new Map(),
+        solo24: [],
+        globalHourlyAvg: [], // length 24
+        globalHourlyCount: []
+      };
+
+      const state = {
+        activeTab: 'squadre',
+        teamsSearch: '',
+        teamsPage: 1,
+        runnersMode: 'slots', // 'slots' | 'athletes'
+        runnersSearch: '',
+        runnersHour: 'all',
+        runnersSex: 'all',
+        runnersPage: 1,
+        selectedTeamId: '959',
+        selectedAthleteKey: '',
+        compareTeamIds: ['959', '895', '296', '117', '751'],
+        compareMode: 'cumulative',
+        soloSearch: '',
+        soloSex: 'all'
+      };
+
+      const charts = {
+        global24h: null,
+        teamDist: null,
+        team24h: null,
+        runnerBench: null,
+        compare24h: null
+      };
+
+      // Helpers
+      function fmtIt(num, decimals = 3) {
+        return num.toLocaleString('it-IT', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      }
+      function formatPace(km, hours = 1) {
+        if (!km || km <= 0) return '—';
+        const sec = Math.round((hours * 3600) / km);
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${m}'${String(s).padStart(2, '0')}"/km`;
+      }
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function matchesTokens(haystack, query) {
+        const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        if (!tokens.length) return true;
+        return tokens.every(t => haystack.includes(t));
+      }
+      function stdDev(arr) {
+        if (!arr.length) return 0;
+        const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+        return Math.sqrt(arr.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / arr.length);
+      }
+      function showToast(msg) {
+        const el = document.getElementById('toastNotification');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          el.classList.remove('opacity-0', 'translate-y-2');
+          el.classList.add('opacity-100', 'translate-y-0');
+        });
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          el.classList.remove('opacity-100', 'translate-y-0');
+          el.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => el.classList.add('hidden'), 200);
+        }, 2400);
+      }
+      function copyLink(hash) {
+        const url = `${window.location.origin}${window.location.pathname}${hash}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Link copiato negli appunti!'));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Link copiato negli appunti!');
+        }
+      }
+
+      // =========================================================
+      // LOAD & INDEX DATASET
+      // =========================================================
+      async function initApp() {
+        try {
+          const res = await fetch('data/telethon2026.json');
+          const raw = await res.json();
+          buildIndexes(raw);
+          document.getElementById('loadingBanner').classList.add('hidden');
+          document.getElementById('appMain').classList.remove('hidden');
+
+          populateHourSelect();
+          renderGlobalHeaderAndKpis();
+          setupGlobalSearch();
+          setupTeamPicker();
+          setupComparePicker();
+          parseHash();
+          switchTab(state.activeTab, false);
+        } catch (err) {
+          document.getElementById('loadingBanner').innerHTML = `
+            <div class="inline-block bg-red-50 border border-red-200 text-red-800 rounded-2xl px-6 py-4 text-sm">
+              Errore nel caricamento di <code>data/telethon2026.json</code>. (${escapeHtml(err.message)})
+            </div>`;
+        }
+      }
+
+      function buildIndexes(raw) {
+        DB.meta = raw.meta;
+        DB.teams = raw.teams.map(([id, pos, name, giri, km]) => {
+          const t = {
+            id, pos, name, giri, km,
+            searchStr: `${id} ${name}`.toLowerCase(),
+            slotsByHour: {}
+          };
+          DB.teamById.set(id, t);
+          return t;
+        });
+
+        const athMap = new Map();
+        const hourSum = new Float64Array(25);
+        const hourCnt = new Int32Array(25);
+
+        raw.slots.forEach(([hour, pos, teamId, name, sex, giri, km]) => {
+          const team = DB.teamById.get(teamId);
+          const teamName = team ? team.name : `Squadra ${teamId}`;
+          const key = `${teamId}|${name}`;
+          const slot = {
+            hour, pos, teamId, teamName, name, sex, giri, km, key,
+            searchStr: `${name} ${teamId} ${teamName} ${TIME_SLOTS[hour]}`.toLowerCase()
+          };
+          DB.slots.push(slot);
+          DB.slotsByHour[hour].push(slot);
+          hourSum[hour] += km;
+          hourCnt[hour] += 1;
+
+          if (team) {
+            if (!team.slotsByHour[hour]) team.slotsByHour[hour] = [];
+            team.slotsByHour[hour].push(slot);
+          }
+
+          let ath = athMap.get(key);
+          if (!ath) {
+            ath = {
+              key, teamId, teamName, name, sex,
+              giri: 0, km: 0, frazioni: [], slots: [],
+              searchStr: `${name} ${teamId} ${teamName}`.toLowerCase()
+            };
+            athMap.set(key, ath);
+          }
+          ath.giri += giri;
+          ath.km = Number((ath.km + km).toFixed(3));
+          ath.frazioni.push(hour);
+          ath.slots.push(slot);
+        });
+
+        DB.athletes = Array.from(athMap.values()).sort((a, b) => b.km - a.km);
+        DB.athletes.forEach((a, idx) => {
+          a.frazioni.sort((x, y) => x - y);
+          a.slots.sort((x, y) => x.hour - y.hour);
+          a.absRank = idx + 1;
+          DB.athleteByKey.set(a.key, a);
+        });
+
+        // Sort global slots by km desc
+        DB.slots.sort((a, b) => b.km - a.km);
+
+        for (let h = 1; h <= 24; h++) {
+          DB.globalHourlyAvg.push(hourCnt[h] ? Number((hourSum[h] / hourCnt[h]).toFixed(3)) : 0);
+          DB.globalHourlyCount.push(hourCnt[h]);
+        }
+
+        DB.solo24 = raw.solo24.map(([pos, pett, name, sex, team, giri, km]) => ({
+          pos, pett, name, sex, team, giri, km,
+          searchStr: `${pett} ${name} ${team}`.toLowerCase()
+        }));
+
+        // Default selected runner = best single 1h
+        state.selectedAthleteKey = DB.slots[0]?.key || '';
+      }
+
+      function populateHourSelect() {
+        const sel = document.getElementById('runnersHourFilter');
+        for (let h = 1; h <= 24; h++) {
+          const opt = document.createElement('option');
+          opt.value = String(h);
+          opt.textContent = `Ora ${h} (${TIME_SLOTS[h]})`;
+          sel.appendChild(opt);
+        }
+      }
+
+      function renderGlobalHeaderAndKpis() {
+        const totalKm = DB.teams.reduce((s, t) => s + t.km, 0);
+        const totalGiri = DB.teams.reduce((s, t) => s + t.giri, 0);
+        const earthLaps = totalKm / 40075;
+        const bestTeam = DB.teams[0];
+        const bestSlot = DB.slots[0];
+        const avgKmH = DB.slots.reduce((s, x) => s + x.km, 0) / DB.slots.length;
+        const menCount = DB.slots.filter(s => s.sex === 'M').length;
+        const womenCount = DB.slots.filter(s => s.sex === 'F').length;
+        const womenPct = ((womenCount / (menCount + womenCount)) * 100).toFixed(1);
+
+        document.getElementById('headerSubtitle').innerHTML =
+          `<span class="font-mono-num text-white">${fmtIt(DB.teams.length, 0)}</span> squadre · <span class="font-mono-num text-white">${fmtIt(DB.slots.length, 0)}</span> frazioni · <span class="font-mono-num text-white">${fmtIt(totalKm, 0)}</span> km percorsi · <span class="font-mono-num text-white">${DB.solo24.length}</span> atleti 1×24h`;
+
+        document.getElementById('globalKpiBar').innerHTML = `
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-slate-900"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Km Totali Telethon</span>
+            <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">${fmtIt(totalKm, 0)} <span class="text-xs font-sans font-semibold text-slate-500">km</span></p>
+            <p class="mt-1 text-xs text-slate-500 font-medium">${fmtIt(totalGiri, 0)} giri · ${fmtIt(earthLaps, 2)} giri della Terra</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-500"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Partecipazione</span>
+            <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">${fmtIt(DB.teams.length, 0)} <span class="text-xs font-sans font-semibold text-slate-500">squadre</span></p>
+            <p class="mt-1 text-xs text-slate-500 font-medium">${fmtIt(DB.slots.length, 0)} ore · ${womenPct}% Donne</p>
+          </div>
+          <button type="button" id="kpiBestTeamBtn" class="text-left print-card bg-white hover:border-blue-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Squadra #1 Assoluta</span>
+            <p class="mt-2 text-base sm:text-lg font-extrabold text-blue-600 truncate">${escapeHtml(bestTeam.name)}</p>
+            <p class="mt-1 text-xs text-slate-600 font-mono-num">${fmtIt(bestTeam.km, 3)} km <span class="font-sans text-slate-400">(${bestTeam.giri} giri)</span></p>
+          </button>
+          <button type="button" id="kpiBestSlotBtn" class="text-left print-card bg-white hover:border-amber-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Miglior Singola Ora</span>
+            <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">${fmtIt(bestSlot.km, 3)} <span class="text-xs font-sans font-semibold text-slate-500">km</span></p>
+            <p class="mt-1 text-xs text-slate-500 truncate">${escapeHtml(bestSlot.name)} · ${TIME_SLOTS[bestSlot.hour]}</p>
+          </button>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden col-span-2 sm:col-span-1">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Media Oraria Globale</span>
+            <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">${fmtIt(avgKmH, 2)} <span class="text-xs font-sans font-semibold text-slate-500">km/h</span></p>
+            <p class="mt-1 text-xs text-slate-500 font-medium">Passo medio: ${formatPace(avgKmH, 1)}</p>
+          </div>
+        `;
+        document.getElementById('kpiBestTeamBtn').addEventListener('click', () => openTeam(bestTeam.id));
+        document.getElementById('kpiBestSlotBtn').addEventListener('click', () => openAthlete(bestSlot.key));
+      }
+
+      // =========================================================
+      // NAVIGATION & HASH ROUTING
+      // =========================================================
+      function switchTab(tab, pushHash = true) {
+        state.activeTab = tab;
+        document.querySelectorAll('.main-tab-btn').forEach(b => {
+          const active = b.dataset.tab === tab;
+          b.classList.toggle('bg-[#0f172a]', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('text-slate-600', !active);
+          b.classList.toggle('hover:text-slate-900', !active);
+          b.classList.toggle('hover:bg-slate-50', !active);
+        });
+        if (pushHash) {
+          if (tab === 'dettaglio') history.replaceState(null, '', `#team=${state.selectedTeamId}`);
+          else if (tab === 'corridore') history.replaceState(null, '', `#runner=${encodeURIComponent(state.selectedAthleteKey)}`);
+          else if (tab === 'confronto') history.replaceState(null, '', `#compare=${state.compareTeamIds.join(',')}`);
+          else history.replaceState(null, '', `#${tab}`);
+        }
+        renderActiveTab();
+      }
+
+      function openTeam(teamId) {
+        if (!DB.teamById.has(teamId)) return;
+        state.selectedTeamId = teamId;
+        switchTab('dettaglio', true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openAthlete(key) {
+        if (!DB.athleteByKey.has(key)) return;
+        state.selectedAthleteKey = key;
+        switchTab('corridore', true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function parseHash() {
+        const h = window.location.hash.replace(/^#/, '');
+        if (!h) return;
+        if (['squadre', 'corridori', 'confronto', 'solo24'].includes(h)) {
+          state.activeTab = h;
+        } else if (h.startsWith('team=')) {
+          const id = h.slice(5);
+          if (DB.teamById.has(id)) { state.selectedTeamId = id; state.activeTab = 'dettaglio'; }
+        } else if (h.startsWith('runner=')) {
+          const key = decodeURIComponent(h.slice(7));
+          if (DB.athleteByKey.has(key)) { state.selectedAthleteKey = key; state.activeTab = 'corridore'; }
+        } else if (h.startsWith('compare=')) {
+          const ids = h.slice(8).split(',').filter(id => DB.teamById.has(id)).slice(0, 6);
+          if (ids.length) { state.compareTeamIds = ids; state.activeTab = 'confronto'; }
+        }
+      }
+
+      function renderActiveTab() {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${state.activeTab}`)?.classList.remove('hidden');
+        if (state.activeTab === 'squadre') renderTabSquadre();
+        else if (state.activeTab === 'corridori') renderTabCorridori();
+        else if (state.activeTab === 'dettaglio') renderTabDettaglio();
+        else if (state.activeTab === 'corridore') renderTabCorridore();
+        else if (state.activeTab === 'confronto') renderTabConfronto();
+        else if (state.activeTab === 'solo24') renderTabSolo24();
+      }
+
+      // =========================================================
+      // GLOBAL INSTANT SEARCH
+      // =========================================================
+      function setupGlobalSearch() {
+        const input = document.getElementById('globalSearchInput');
+        const dropdown = document.getElementById('globalSearchDropdown');
+        const clearBtn = document.getElementById('globalSearchClear');
+        const wrapper = document.getElementById('globalSearchWrapper');
+        let activeIdx = -1;
+
+        function render(q) {
+          q = q.trim();
+          clearBtn.classList.toggle('hidden', !q);
+          if (!q) { dropdown.classList.add('hidden'); return; }
+
+          const mTeams = [];
+          for (const t of DB.teams) {
+            if (matchesTokens(t.searchStr, q)) { mTeams.push(t); if (mTeams.length >= 6) break; }
+          }
+          const mAths = [];
+          for (const a of DB.athletes) {
+            if (matchesTokens(a.searchStr, q)) { mAths.push(a); if (mAths.length >= 10) break; }
+          }
+
+          if (!mTeams.length && !mAths.length) {
+            dropdown.innerHTML = `<div class="px-4 py-4 text-xs text-slate-500 text-center">Nessun risultato per "${escapeHtml(q)}".</div>`;
+            dropdown.classList.remove('hidden');
+            return;
+          }
+
+          let html = '';
+          if (mTeams.length) {
+            html += `<div class="px-3 py-1.5 bg-slate-50 border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-slate-400">Squadre</div>`;
+            mTeams.forEach(t => {
+              html += `
+                <button type="button" data-gs-team="${t.id}" class="gs-item w-full text-left px-3.5 py-2.5 hover:bg-slate-50 flex items-center justify-between gap-3 border-b border-slate-100/70 cursor-pointer">
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold text-slate-900 truncate"><span class="font-mono-num text-blue-600 mr-1.5">#${t.id}</span>${escapeHtml(t.name)}</p>
+                    <p class="text-[11px] text-slate-500">${t.pos}° posto su ${fmtIt(DB.teams.length, 0)} · ${t.giri} giri</p>
+                  </div>
+                  <span class="text-xs font-mono-num font-bold text-slate-700 shrink-0">${fmtIt(t.km, 3)} km</span>
+                </button>`;
+            });
+          }
+          if (mAths.length) {
+            html += `<div class="px-3 py-1.5 bg-slate-50 border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-slate-400">Atleti</div>`;
+            mAths.forEach(a => {
+              html += `
+                <button type="button" data-gs-ath="${escapeHtml(a.key)}" class="gs-item w-full text-left px-3.5 py-2.5 hover:bg-slate-50 flex items-center justify-between gap-3 border-b border-slate-100/70 cursor-pointer">
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(a.name)} <span class="text-[10px] text-slate-400 font-bold">(${a.sex})</span></p>
+                    <p class="text-[11px] text-slate-500 truncate">#${a.teamId} ${escapeHtml(a.teamName)} · ${a.frazioni.map(f => `F${f}`).join(', ')}</p>
+                  </div>
+                  <span class="text-xs font-mono-num font-bold text-slate-800 shrink-0">${fmtIt(a.km, 3)} km</span>
+                </button>`;
+            });
+          }
+
+          dropdown.innerHTML = html;
+          dropdown.classList.remove('hidden');
+          activeIdx = -1;
+
+          dropdown.querySelectorAll('[data-gs-team]').forEach(b => b.addEventListener('click', () => {
+            dropdown.classList.add('hidden'); input.value = ''; clearBtn.classList.add('hidden');
+            openTeam(b.dataset.gsTeam);
+          }));
+          dropdown.querySelectorAll('[data-gs-ath]').forEach(b => b.addEventListener('click', () => {
+            dropdown.classList.add('hidden'); input.value = ''; clearBtn.classList.add('hidden');
+            openAthlete(b.dataset.gsAth);
+          }));
+        }
+
+        input.addEventListener('input', e => render(e.target.value));
+        input.addEventListener('focus', () => { if (input.value.trim()) render(input.value); });
+        clearBtn.addEventListener('click', () => { input.value = ''; render(''); input.focus(); });
+        input.addEventListener('keydown', e => {
+          const items = dropdown.querySelectorAll('.gs-item');
+          if (!items.length) return;
+          if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % items.length; }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + items.length) % items.length; }
+          else if (e.key === 'Enter' && activeIdx >= 0) { e.preventDefault(); items[activeIdx].click(); return; }
+          else if (e.key === 'Escape') { dropdown.classList.add('hidden'); return; }
+          items.forEach((el, i) => el.classList.toggle('bg-blue-50', i === activeIdx));
+        });
+        document.addEventListener('click', e => { if (!wrapper.contains(e.target)) dropdown.classList.add('hidden'); });
+      }
+
+      // =========================================================
+      // TAB 1: SQUADRE
+      // =========================================================
+      let globalChartsRendered = false;
+      function renderTabSquadre() {
+        if (!globalChartsRendered) {
+          globalChartsRendered = true;
+          renderGlobalCharts();
+        }
+        renderTeamsTable();
+      }
+
+      function renderGlobalCharts() {
+        const ctx1 = document.getElementById('global24hChart').getContext('2d');
+        const labels = Array.from({ length: 24 }, (_, i) => TIME_SLOTS[i + 1]);
+        if (charts.global24h) charts.global24h.destroy();
+        charts.global24h = new Chart(ctx1, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Media Oraria (km/h)',
+                data: DB.globalHourlyAvg,
+                borderColor: '#2563eb',
+                backgroundColor: 'rgba(37,99,235,0.1)',
+                borderWidth: 2.5,
+                tension: 0.3,
+                fill: true,
+                yAxisID: 'y'
+              },
+              {
+                label: 'Frazionisti in pista',
+                data: DB.globalHourlyCount,
+                borderColor: '#f59e0b',
+                borderDash: [4, 4],
+                borderWidth: 2,
+                pointRadius: 2,
+                tension: 0.2,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: '600' } } } },
+            scales: {
+              x: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 }, maxRotation: 45 } },
+              y: { position: 'left', grid: { color: '#f1f5f9' }, title: { display: true, text: 'Media km/h', font: { size: 10 } } },
+              y1: { position: 'right', grid: { display: false }, min: 700, max: 1150, title: { display: true, text: 'Atleti', font: { size: 10 } } }
+            }
+          }
+        });
+
+        // Histogram of team km (bins of 25 km from 50 to 400)
+        const bins = [];
+        for (let k = 75; k < 400; k += 25) bins.push({ min: k, max: k + 25, label: `${k}-${k + 25}`, count: 0 });
+        bins.unshift({ min: 0, max: 75, label: '<75', count: 0 });
+        DB.teams.forEach(t => {
+          const b = bins.find(x => t.km >= x.min && t.km < x.max) || bins[bins.length - 1];
+          b.count++;
+        });
+        const ctx2 = document.getElementById('teamDistChart').getContext('2d');
+        if (charts.teamDist) charts.teamDist.destroy();
+        charts.teamDist = new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: bins.map(b => b.label),
+            datasets: [{
+              label: 'Squadre',
+              data: bins.map(b => b.count),
+              backgroundColor: '#3b82f6dd',
+              borderColor: '#2563eb',
+              borderWidth: 1,
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 45 } },
+              y: { grid: { color: '#f1f5f9' }, title: { display: true, text: 'N° Squadre', font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      function renderTeamsTable() {
+        const q = state.teamsSearch.trim();
+        const filtered = q ? DB.teams.filter(t => matchesTokens(t.searchStr, q)) : DB.teams;
+        const pageSize = 50;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        state.teamsPage = Math.min(state.teamsPage, totalPages);
+        const start = (state.teamsPage - 1) * pageSize;
+        const slice = filtered.slice(start, start + pageSize);
+
+        const tbody = document.getElementById('teamsTableBody');
+        tbody.innerHTML = slice.map(t => {
+          const topPct = Math.max(1, Math.ceil((t.pos / DB.teams.length) * 100));
+          return `
+            <tr data-open-team="${t.id}" class="hover:bg-blue-50/50 transition-colors cursor-pointer">
+              <td class="py-2.5 px-3 font-mono-num font-bold text-slate-700">${t.pos}</td>
+              <td class="py-2.5 px-3 font-mono-num text-xs text-slate-500">${t.id}</td>
+              <td class="py-2.5 px-3 font-semibold text-slate-900 hover:text-blue-600">${escapeHtml(t.name)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${t.giri}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num font-bold text-slate-900">${fmtIt(t.km, 3)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${fmtIt(t.km / 24, 2)} km/h</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${formatPace(t.km, 24)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-xs text-slate-500">Top ${topPct}%</td>
+            </tr>`;
+        }).join('');
+        tbody.querySelectorAll('[data-open-team]').forEach(r => r.addEventListener('click', () => openTeam(r.dataset.openTeam)));
+
+        renderPagination('teamsPagination', state.teamsPage, totalPages, filtered.length, p => { state.teamsPage = p; renderTeamsTable(); });
+      }
+
+      function renderPagination(elId, page, totalPages, totalItems, onPage) {
+        const el = document.getElementById(elId);
+        el.innerHTML = `
+          <span>Pagina <strong>${page}</strong> di <strong>${totalPages}</strong> (${fmtIt(totalItems, 0)} risultati)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-p="prev" ${page <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 cursor-pointer font-semibold">← Prec</button>
+            <button type="button" data-p="next" ${page >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 cursor-pointer font-semibold">Succ →</button>
+          </div>`;
+        el.querySelector('[data-p="prev"]').addEventListener('click', () => { if (page > 1) onPage(page - 1); });
+        el.querySelector('[data-p="next"]').addEventListener('click', () => { if (page < totalPages) onPage(page + 1); });
+      }
+
+      // =========================================================
+      // TAB 2: CLASSIFICA FRAZIONISTI
+      // =========================================================
+      function renderTabCorridori() {
+        const q = state.runnersSearch.trim();
+        const isSlots = state.runnersMode === 'slots';
+        let list = isSlots ? DB.slots : DB.athletes;
+
+        if (state.runnersHour !== 'all') {
+          const h = Number(state.runnersHour);
+          list = isSlots ? DB.slotsByHour[h] : list.filter(a => a.frazioni.includes(h));
+        }
+        if (state.runnersSex !== 'all') {
+          list = list.filter(x => x.sex === state.runnersSex);
+        }
+        if (q) {
+          list = list.filter(x => matchesTokens(x.searchStr, q));
+        }
+
+        document.getElementById('runnersCountBadge').textContent = `${fmtIt(list.length, 0)} trovati`;
+
+        const pageSize = 50;
+        const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+        state.runnersPage = Math.min(state.runnersPage, totalPages);
+        const start = (state.runnersPage - 1) * pageSize;
+        const slice = list.slice(start, start + pageSize);
+
+        const tbody = document.getElementById('runnersTableBody');
+        if (!slice.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400">Nessun atleta corrisponde ai filtri.</td></tr>';
+        } else {
+          tbody.innerHTML = slice.map((r, i) => {
+            const rank = start + i + 1;
+            const hours = isSlots ? 1 : r.frazioni.length;
+            const frazText = isSlots ? `F${r.hour} (${TIME_SLOTS[r.hour]})` : r.frazioni.map(f => `F${f} (${TIME_SLOTS[f]})`).join(' · ');
+            const sexBadge = `<span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded ${r.sex === 'F' ? 'bg-pink-50 text-pink-700' : 'bg-slate-100 text-slate-600'}">${r.sex}</span>`;
+            const multiBadge = !isSlots && r.frazioni.length > 1 ? `<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">${r.frazioni.length}h</span>` : '';
+            return `
+              <tr data-open-ath="${escapeHtml(r.key)}" class="hover:bg-blue-50/50 transition-colors cursor-pointer">
+                <td class="py-2.5 px-3 font-mono-num text-xs text-slate-500">${rank}</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(r.name)}${sexBadge}${multiBadge}</td>
+                <td class="py-2.5 px-3 text-xs text-slate-600 truncate max-w-[240px]"><span class="font-mono-num text-slate-400 mr-1">#${r.teamId}</span>${escapeHtml(r.teamName)}</td>
+                <td class="py-2.5 px-3 font-mono-num text-xs text-slate-600">${frazText}</td>
+                <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${r.giri}</td>
+                <td class="py-2.5 px-3 text-right font-mono-num font-bold text-slate-900">${fmtIt(r.km, 3)}</td>
+                <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${formatPace(r.km, hours)}</td>
+              </tr>`;
+          }).join('');
+          tbody.querySelectorAll('[data-open-ath]').forEach(tr => tr.addEventListener('click', () => openAthlete(tr.dataset.openAth)));
+        }
+
+        renderPagination('runnersPagination', state.runnersPage, totalPages, list.length, p => { state.runnersPage = p; renderTabCorridori(); });
+      }
+
+      // =========================================================
+      // TAB 3: SCHEDA SQUADRA
+      // =========================================================
+      function setupTeamPicker() {
+        const input = document.getElementById('teamPickerInput');
+        const dd = document.getElementById('teamPickerDropdown');
+        const wrap = document.getElementById('teamPickerWrapper');
+        input.addEventListener('input', e => {
+          const q = e.target.value.trim();
+          if (!q) { dd.classList.add('hidden'); return; }
+          const hits = DB.teams.filter(t => matchesTokens(t.searchStr, q)).slice(0, 12);
+          dd.innerHTML = hits.length ? hits.map(t => `
+            <button type="button" data-pick-team="${t.id}" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 flex items-center justify-between text-xs border-b border-slate-100 cursor-pointer">
+              <span class="font-semibold text-slate-900 truncate"><span class="font-mono-num text-blue-600 mr-1.5">#${t.id}</span>${escapeHtml(t.name)}</span>
+              <span class="font-mono-num text-slate-500 shrink-0">${fmtIt(t.km, 3)} km (#${t.pos})</span>
+            </button>`).join('') : '<div class="p-3 text-xs text-slate-400 text-center">Nessuna squadra trovata</div>';
+          dd.classList.remove('hidden');
+          dd.querySelectorAll('[data-pick-team]').forEach(b => b.addEventListener('click', () => {
+            dd.classList.add('hidden'); input.value = '';
+            openTeam(b.dataset.pickTeam);
+          }));
+        });
+        document.addEventListener('click', e => { if (!wrap.contains(e.target)) dd.classList.add('hidden'); });
+      }
+
+      function renderTabDettaglio() {
+        const team = DB.teamById.get(state.selectedTeamId) || DB.teams[0];
+        const topPct = Math.max(1, Math.ceil((team.pos / DB.teams.length) * 100));
+
+        // Build 24 hourly totals for this team
+        const hourly = [];
+        for (let h = 1; h <= 24; h++) {
+          const arr = team.slotsByHour[h] || [];
+          const km = Number(arr.reduce((s, x) => s + x.km, 0).toFixed(3));
+          const mainSlot = arr[0] || null;
+          hourly.push({ hour: h, km, mainSlot, slots: arr });
+        }
+
+        const bestH = hourly.reduce((b, x) => (x.km > b.km ? x : b), hourly[0]);
+        const teamAthletes = DB.athletes.filter(a => a.teamId === team.id).sort((a, b) => b.km - a.km);
+
+        document.getElementById('teamHeroCard').innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white font-mono-num">Pettorale ${team.id}</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${team.pos}° su ${fmtIt(DB.teams.length, 0)} squadre (Top ${topPct}%)</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(team.name)}</h2>
+              <p class="mt-1 text-xs sm:text-sm text-slate-500">${teamAthletes.length} atleti · ${team.giri} giri completati</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl px-5 py-3.5 text-right shrink-0">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Distanza Totale</span>
+              <span class="text-2xl sm:text-3xl font-extrabold font-mono-num text-slate-900">${fmtIt(team.km, 3)} <span class="text-sm font-sans font-semibold text-slate-500">km</span></span>
+            </div>
+          </div>`;
+
+        document.getElementById('teamDetailKpis').innerHTML = `
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Posizione Generale</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">#${team.pos} <span class="text-xs font-sans font-medium text-slate-500">/ ${fmtIt(DB.teams.length, 0)}</span></p>
+            <p class="mt-1 text-xs text-slate-500">Top ${topPct}% della Telethon</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Media &amp; Passo</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${fmtIt(team.km / 24, 2)} <span class="text-sm font-sans font-semibold text-slate-500">km/h</span></p>
+            <p class="mt-1 text-xs text-slate-500 font-mono-num">Passo: ${formatPace(team.km, 24)}</p>
+          </div>
+          <button type="button" id="teamBestHourBtn" class="text-left print-card bg-white hover:border-blue-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Miglior Ora Squadra</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${fmtIt(bestH.km, 3)} <span class="text-sm font-sans font-semibold text-slate-500">km</span></p>
+            <p class="mt-1 text-xs text-slate-600 truncate">${bestH.mainSlot ? `${escapeHtml(bestH.mainSlot.name)} (${TIME_SLOTS[bestH.hour]})` : '—'}</p>
+          </button>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-slate-800"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Over 10 km &amp; Omogeneità</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${hourly.filter(h => h.km >= 10).length} <span class="text-sm font-sans font-semibold text-slate-500">ore</span></p>
+            <p class="mt-1 text-xs text-slate-500 font-mono-num">Dev. Std: ±${fmtIt(stdDev(hourly.map(h => h.km)), 2)} km</p>
+          </div>`;
+        if (bestH.mainSlot) {
+          document.getElementById('teamBestHourBtn').addEventListener('click', () => openAthlete(bestH.mainSlot.key));
+        }
+
+        // 24h Chart vs Global Telethon Avg
+        document.getElementById('teamDetail24hTitle').textContent = `Andamento 24 Ore — ${team.name} (#${team.id})`;
+        if (charts.team24h) charts.team24h.destroy();
+        const ctx = document.getElementById('teamDetail24hChart').getContext('2d');
+        charts.team24h = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: hourly.map(h => `F${h.hour} (${TIME_SLOTS[h.hour]})`),
+            datasets: [
+              {
+                type: 'bar',
+                label: team.name,
+                data: hourly.map(h => h.km),
+                backgroundColor: '#2563ebdd',
+                borderColor: '#2563eb',
+                borderWidth: 1,
+                borderRadius: 4
+              },
+              {
+                type: 'line',
+                label: 'Media Telethon (tutte le squadre)',
+                data: DB.globalHourlyAvg,
+                borderColor: '#f59e0b',
+                backgroundColor: '#f59e0b',
+                borderWidth: 2,
+                borderDash: [5, 4],
+                pointRadius: 2,
+                tension: 0.25
+              }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            onClick: (_, els) => {
+              if (els.length && hourly[els[0].index]?.mainSlot) openAthlete(hourly[els[0].index].mainSlot.key);
+            },
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: '600' } } },
+              tooltip: {
+                callbacks: {
+                  label: item => {
+                    if (item.datasetIndex === 0) {
+                      const h = hourly[item.dataIndex];
+                      const nm = h.mainSlot ? h.mainSlot.name : '—';
+                      return ` ${fmtIt(h.km, 3)} km — ${nm} (${formatPace(h.km, 1)})`;
+                    }
+                    return ` Media Telethon: ${fmtIt(item.parsed.y, 3)} km`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 60, minRotation: 45 } },
+              y: { beginAtZero: true, grid: { color: '#f1f5f9' } }
+            }
+          }
+        });
+
+        // 6h Blocks
+        const blocks = BLOCKS_6H.map(b => Number(b.frazioni.reduce((s, f) => s + hourly[f - 1].km, 0).toFixed(3)));
+        const maxB = Math.max(...blocks);
+        document.getElementById('teamDetailBlocksCard').innerHTML = `
+          <h2 class="text-lg font-bold text-slate-900 mb-3">Rendimento nei 4 Blocchi da 6 Ore</h2>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${BLOCKS_6H.map((b, i) => `
+              <div class="rounded-xl p-3.5 border ${blocks[i] === maxB ? 'bg-blue-50/60 border-blue-200' : 'bg-slate-50 border-slate-200/70'}">
+                <div class="flex items-center justify-between"><span class="text-xs font-semibold text-slate-600">${b.label}</span>${blocks[i] === maxB ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-600 text-white">BEST</span>' : ''}</div>
+                <p class="mt-1.5 text-lg font-extrabold font-mono-num text-slate-900">${fmtIt(blocks[i], 3)} <span class="text-xs font-sans font-medium text-slate-500">km</span></p>
+                <p class="text-[11px] font-mono-num text-slate-500">Passo ${formatPace(blocks[i], 6)}</p>
+              </div>`).join('')}
+          </div>`;
+
+        // Internal table
+        document.getElementById('teamDetailTableTitle').textContent = `Frazionisti — ${team.name} (#${team.id})`;
+        const tbody = document.getElementById('teamDetailTableBody');
+        tbody.innerHTML = teamAthletes.map((a, idx) => {
+          const pct = (a.km / team.km) * 100;
+          const sexBadge = `<span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded ${a.sex === 'F' ? 'bg-pink-50 text-pink-700' : 'bg-slate-100 text-slate-600'}">${a.sex}</span>`;
+          const multi = a.frazioni.length > 1 ? `<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">${a.frazioni.length} fraz.</span>` : '';
+          return `
+            <tr data-open-ath="${escapeHtml(a.key)}" class="hover:bg-blue-50/50 transition-colors cursor-pointer">
+              <td class="py-2.5 px-3 font-mono-num text-xs text-slate-500">${idx + 1}</td>
+              <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(a.name)}${sexBadge}${multi}</td>
+              <td class="py-2.5 px-3 font-mono-num text-xs text-slate-600">${a.frazioni.map(f => `F${f} (${TIME_SLOTS[f]})`).join(' · ')}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${a.giri}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num font-bold text-slate-900">${fmtIt(a.km, 3)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${formatPace(a.km, a.frazioni.length)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-500">${fmtIt(pct, 1)}%</td>
+            </tr>`;
+        }).join('');
+        tbody.querySelectorAll('[data-open-ath]').forEach(r => r.addEventListener('click', () => openAthlete(r.dataset.openAth)));
+      }
+
+      // =========================================================
+      // TAB 4: SCHEDA ATLETA
+      // =========================================================
+      function renderTabCorridore() {
+        const ath = DB.athleteByKey.get(state.selectedAthleteKey) || DB.athletes[0];
+        const team = DB.teamById.get(ath.teamId);
+        const teamAths = DB.athletes.filter(a => a.teamId === ath.teamId).sort((a, b) => b.km - a.km);
+        const teamRank = teamAths.findIndex(a => a.key === ath.key) + 1;
+        const bestSlot = ath.slots.reduce((b, s) => (s.km > b.km ? s : b), ath.slots[0]);
+        const hourTotal = DB.slotsByHour[bestSlot.hour].length;
+        const topPct = Math.max(1, Math.ceil((bestSlot.pos / hourTotal) * 100));
+
+        document.getElementById('runnerHeroCard').innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <button type="button" id="athHeroTeamBtn" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white hover:bg-blue-500 cursor-pointer">#${ath.teamId} ${escapeHtml(ath.teamName)}</button>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${ath.sex === 'F' ? 'bg-pink-100 text-pink-800' : 'bg-slate-200 text-slate-800'}">${ath.sex === 'F' ? 'Donna (F)' : 'Uomo (M)'}</span>
+                ${ath.frazioni.length > 1 ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${ath.frazioni.length} frazioni</span>` : ''}
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(ath.name)}</h2>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600 font-mono-num">
+                ${ath.slots.map(s => `F${s.hour} (${TIME_SLOTS[s.hour]}): ${fmtIt(s.km, 3)} km · #${s.pos}/${DB.slotsByHour[s.hour].length}`).join(' · ')}
+              </p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl px-5 py-3.5 text-right shrink-0">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Distanza Totale</span>
+              <span class="text-2xl sm:text-3xl font-extrabold font-mono-num text-slate-900">${fmtIt(ath.km, 3)} <span class="text-sm font-sans font-semibold text-slate-500">km</span></span>
+            </div>
+          </div>`;
+        document.getElementById('athHeroTeamBtn').addEventListener('click', () => openTeam(ath.teamId));
+
+        document.getElementById('runnerKpis').innerHTML = `
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Giri &amp; Contributo</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${ath.giri} <span class="text-sm font-sans font-semibold text-slate-500">giri</span></p>
+            <p class="mt-1 text-xs text-slate-500 font-mono-num">${team ? `${fmtIt((ath.km / team.km) * 100, 2)}% della squadra` : ''}</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Passo &amp; Velocità</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${formatPace(ath.km, ath.frazioni.length)}</p>
+            <p class="mt-1 text-xs text-slate-500 font-mono-num">${fmtIt(ath.km / ath.frazioni.length, 2)} km/h</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-500"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Classifica in Squadra</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">#${teamRank} <span class="text-xs font-sans font-medium text-slate-500">su ${teamAths.length}</span></p>
+            <p class="mt-1 text-xs text-slate-500 truncate">${escapeHtml(ath.teamName)}</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Classifica Telethon (Ora)</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">#${bestSlot.pos} <span class="text-xs font-sans font-medium text-slate-500">su ${hourTotal}</span></p>
+            <p class="mt-1 text-xs text-slate-500">Top ${topPct}% · Fascia ${TIME_SLOTS[bestSlot.hour]}</p>
+          </div>`;
+
+        // Benchmark Chart
+        if (charts.runnerBench) charts.runnerBench.destroy();
+        const ctx = document.getElementById('runnerBenchmarkChart').getContext('2d');
+        const bLabels = ath.slots.map(s => `Tua F${s.hour} (${TIME_SLOTS[s.hour]})`);
+        const bData = ath.slots.map(s => s.km);
+        const bColors = ath.slots.map(() => '#2563eb');
+        if (team) {
+          bLabels.push(`Media Sq. #${team.id}`);
+          bData.push(Number((team.km / 24).toFixed(3)));
+          bColors.push('#64748b');
+        }
+        bLabels.push(`Media Telethon ${TIME_SLOTS[bestSlot.hour]}`);
+        bData.push(DB.globalHourlyAvg[bestSlot.hour - 1]);
+        bColors.push('#94a3b8');
+        bLabels.push(`Top Telethon ${TIME_SLOTS[bestSlot.hour]}`);
+        bData.push(DB.slotsByHour[bestSlot.hour][0].km);
+        bColors.push('#f59e0b');
+
+        charts.runnerBench = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: bLabels,
+            datasets: [{ data: bData, backgroundColor: bColors.map(c => c + 'e6'), borderColor: bColors, borderWidth: 1.5, borderRadius: 6, barPercentage: 0.6 }]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { beginAtZero: true, grid: { color: '#f1f5f9' } }, y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } } }
+          }
+        });
+
+        // Hour Leaderboard (Top 3 + Neighbors around athlete in Telethon)
+        const container = document.getElementById('runnerHourLeaderboard');
+        container.innerHTML = `
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Classifica nella Tua Fascia Oraria (Telethon)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Podio della tua ora e atleti subito davanti e dietro di te su tutta la manifestazione.</p>
+          </div>
+          ${ath.slots.map(s => {
+            const hourList = DB.slotsByHour[s.hour];
+            const idx = hourList.findIndex(x => x.key === ath.key);
+            const picks = new Set([0, 1, 2, idx - 2, idx - 1, idx, idx + 1, idx + 2]);
+            const validIdx = Array.from(picks).filter(i => i >= 0 && i < hourList.length).sort((a, b) => a - b);
+            return `
+              <div class="border border-slate-200/80 rounded-xl overflow-hidden">
+                <div class="bg-slate-50 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-800">Frazione ${s.hour} · Orario ${TIME_SLOTS[s.hour]}</span>
+                  <span class="font-semibold text-blue-700">#${s.pos} su ${hourList.length} atleti</span>
+                </div>
+                <div class="divide-y divide-slate-100">
+                  ${validIdx.map((i, k) => {
+                    const row = hourList[i];
+                    const isMe = row.key === ath.key;
+                    const gapSep = k > 0 && validIdx[k] - validIdx[k - 1] > 1
+                      ? '<div class="px-3.5 py-1 text-[10px] text-slate-400 bg-slate-50/50 text-center">···</div>' : '';
+                    return `${gapSep}
+                      <button type="button" data-hr-ath="${escapeHtml(row.key)}" class="w-full text-left px-3.5 py-2 flex items-center justify-between gap-2 text-xs cursor-pointer ${isMe ? 'bg-blue-50 font-bold' : 'hover:bg-slate-50'}">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="font-mono-num text-slate-400 w-8">#${row.pos}</span>
+                          <span class="text-slate-900 truncate">${escapeHtml(row.name)}</span>
+                          <span class="text-[11px] text-slate-400 truncate hidden sm:inline">(${escapeHtml(row.teamName)})</span>
+                        </div>
+                        <span class="font-mono-num text-slate-900 shrink-0">${fmtIt(row.km, 3)} km</span>
+                      </button>`;
+                  }).join('')}
+                </div>
+              </div>`;
+          }).join('')}`;
+        container.querySelectorAll('[data-hr-ath]').forEach(b => b.addEventListener('click', () => openAthlete(b.dataset.hrAth)));
+      }
+
+      // =========================================================
+      // TAB 5: CONFRONTA SQUADRE
+      // =========================================================
+      function setupComparePicker() {
+        const input = document.getElementById('comparePickerInput');
+        const dd = document.getElementById('comparePickerDropdown');
+        const wrap = document.getElementById('comparePickerWrapper');
+        input.addEventListener('input', e => {
+          const q = e.target.value.trim();
+          if (!q) { dd.classList.add('hidden'); return; }
+          const hits = DB.teams.filter(t => matchesTokens(t.searchStr, q) && !state.compareTeamIds.includes(t.id)).slice(0, 12);
+          dd.innerHTML = hits.length ? hits.map(t => `
+            <button type="button" data-add-cmp="${t.id}" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 flex items-center justify-between text-xs border-b border-slate-100 cursor-pointer">
+              <span class="font-semibold text-slate-900 truncate"><span class="font-mono-num text-blue-600 mr-1.5">#${t.id}</span>${escapeHtml(t.name)}</span>
+              <span class="font-mono-num text-slate-500 shrink-0">${fmtIt(t.km, 3)} km</span>
+            </button>`).join('') : '<div class="p-3 text-xs text-slate-400 text-center">Nessuna squadra disponibile</div>';
+          dd.classList.remove('hidden');
+          dd.querySelectorAll('[data-add-cmp]').forEach(b => b.addEventListener('click', () => {
+            if (state.compareTeamIds.length >= 6) { showToast('Massimo 6 squadre nel confronto!'); return; }
+            state.compareTeamIds.push(b.dataset.addCmp);
+            dd.classList.add('hidden'); input.value = '';
+            history.replaceState(null, '', `#compare=${state.compareTeamIds.join(',')}`);
+            renderTabConfronto();
+          }));
+        });
+        document.addEventListener('click', e => { if (!wrap.contains(e.target)) dd.classList.add('hidden'); });
+      }
+
+      function getHeatColor(km) {
+        const t = Math.max(0, Math.min(1, (km - 4.3) / 11.0));
+        let r, g, b;
+        if (t < 0.35) { const k = t / 0.35; r = 254; g = Math.round(202 + k * 38); b = Math.round(202 - k * 64); }
+        else if (t < 0.68) { const k = (t - 0.35) / 0.33; r = Math.round(254 - k * 120); g = Math.round(240 - k); b = Math.round(138 + k * 34); }
+        else { const k = (t - 0.68) / 0.32; r = Math.round(134 - k * 105); g = Math.round(239 - k * 161); b = Math.round(172 + k * 44); }
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return { bg: `rgb(${r},${g},${b})`, text: lum < 0.58 ? '#ffffff' : '#0f172a' };
+      }
+
+      function renderTabConfronto() {
+        const selected = state.compareTeamIds
+          .map((id, idx) => {
+            const t = DB.teamById.get(id);
+            if (!t) return null;
+            const hourly = [];
+            let cum = 0;
+            const cumulative = [];
+            for (let h = 1; h <= 24; h++) {
+              const arr = t.slotsByHour[h] || [];
+              const km = Number(arr.reduce((s, x) => s + x.km, 0).toFixed(3));
+              hourly.push({ hour: h, km, mainSlot: arr[0] || null });
+              cum += km;
+              cumulative.push(Number(cum.toFixed(3)));
+            }
+            return { ...t, color: COMPARE_COLORS[idx % COMPARE_COLORS.length], hourly, cumulative };
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.km - a.km);
+
+        // Pills
+        const pillsEl = document.getElementById('compareSelectedPills');
+        pillsEl.innerHTML = selected.map(t => `
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold text-white" style="background:${t.color}">
+            #${t.id} ${escapeHtml(t.name)}
+            <button type="button" data-rm-cmp="${t.id}" class="hover:opacity-75 font-bold cursor-pointer" aria-label="Rimuovi">×</button>
+          </span>`).join('');
+        pillsEl.querySelectorAll('[data-rm-cmp]').forEach(b => b.addEventListener('click', () => {
+          state.compareTeamIds = state.compareTeamIds.filter(x => x !== b.dataset.rmCmp);
+          history.replaceState(null, '', `#compare=${state.compareTeamIds.join(',')}`);
+          renderTabConfronto();
+        }));
+
+        // Table
+        const leader = selected[0]?.km || 0;
+        document.getElementById('compareTableBody').innerHTML = selected.map((t, i) => `
+          <tr data-cmp-open="${t.id}" class="hover:bg-blue-50/50 cursor-pointer">
+            <td class="py-2.5 px-3 font-semibold text-slate-900 whitespace-nowrap"><span class="inline-block w-2.5 h-2.5 rounded-full mr-2" style="background:${t.color}"></span>#${t.id} ${escapeHtml(t.name)}</td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-xs text-slate-600">#${t.pos} / ${fmtIt(DB.teams.length, 0)}</td>
+            <td class="py-2.5 px-3 text-right font-mono-num font-bold text-slate-900">${fmtIt(t.km, 3)}</td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-xs ${i === 0 ? 'text-emerald-600 font-semibold' : 'text-slate-500'}">${i === 0 ? '—' : `-${fmtIt(leader - t.km, 3)}`}</td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${t.giri}</td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${formatPace(t.km, 24)}</td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${t.hourly.filter(h => h.km >= 10).length}</td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-slate-500">±${fmtIt(stdDev(t.hourly.map(h => h.km)), 2)}</td>
+          </tr>`).join('');
+        document.querySelectorAll('[data-cmp-open]').forEach(r => r.addEventListener('click', () => openTeam(r.dataset.cmpOpen)));
+
+        // 24h Compare Chart
+        if (charts.compare24h) charts.compare24h.destroy();
+        const ctx = document.getElementById('compare24hChart').getContext('2d');
+        const isCum = state.compareMode === 'cumulative';
+        charts.compare24h = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: Array.from({ length: 24 }, (_, i) => TIME_SLOTS[i + 1]),
+            datasets: selected.map(t => ({
+              label: `#${t.id} ${t.name}`,
+              data: isCum ? t.cumulative : t.hourly.map(h => h.km),
+              borderColor: t.color,
+              backgroundColor: t.color,
+              borderWidth: 2.5,
+              pointRadius: isCum ? 2 : 3,
+              tension: 0.25
+            }))
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11, weight: '600' } } } },
+            scales: { x: { grid: { color: '#f1f5f9' } }, y: { grid: { color: '#f1f5f9' } } }
+          }
+        });
+
+        // Heatmap
+        const tbl = document.getElementById('compareHeatmapTable');
+        const tooltip = document.getElementById('heatmapTooltip');
+        let html = '<thead><tr><th class="text-left text-[11px] text-slate-500 px-2 py-1.5 sticky left-0 bg-white z-10 min-w-[150px]">Squadra</th>';
+        for (let f = 1; f <= 24; f++) {
+          html += `<th class="text-[10px] font-mono-num py-1.5 px-1 rounded ${NIGHT_HOURS.has(f) ? 'bg-slate-800 text-slate-100' : 'bg-slate-100 text-slate-600'}"><div>F${f}</div><div class="text-[9px] opacity-80">${TIME_SLOTS[f]}</div></th>`;
+        }
+        html += '</tr></thead><tbody>';
+        selected.forEach(t => {
+          html += `<tr><td class="text-left px-2 py-1.5 font-semibold text-xs text-slate-900 whitespace-nowrap sticky left-0 bg-white z-10 border-r border-slate-100 truncate max-w-[170px]"><span class="inline-block w-2 h-2 rounded-full mr-1.5" style="background:${t.color}"></span>#${t.id} ${escapeHtml(t.name)}</td>`;
+          t.hourly.forEach(h => {
+            const c = getHeatColor(h.km);
+            const key = h.mainSlot ? h.mainSlot.key : '';
+            const nm = h.mainSlot ? h.mainSlot.name : '—';
+            html += `<td class="cmp-hm-cell rounded-md px-1 py-1.5 text-[11px] font-mono-num font-bold cursor-pointer" style="background:${c.bg};color:${c.text}" data-key="${escapeHtml(key)}" data-tip="${escapeHtml(t.name)} | ${escapeHtml(nm)} | F${h.hour} (${TIME_SLOTS[h.hour]}) | ${fmtIt(h.km, 3)} km">${h.km.toFixed(1).replace('.', ',')}</td>`;
+          });
+          html += '</tr>';
+        });
+        html += '</tbody>';
+        tbl.innerHTML = html;
+
+        tbl.querySelectorAll('.cmp-hm-cell').forEach(cell => {
+          cell.addEventListener('mouseenter', e => {
+            tooltip.textContent = cell.dataset.tip;
+            tooltip.classList.remove('hidden');
+            tooltip.style.left = `${Math.min(window.innerWidth - 240, e.clientX + 12)}px`;
+            tooltip.style.top = `${Math.min(window.innerHeight - 60, e.clientY + 12)}px`;
+          });
+          cell.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+          cell.addEventListener('click', () => {
+            tooltip.classList.add('hidden');
+            if (cell.dataset.key) openAthlete(cell.dataset.key);
+          });
+        });
+      }
+
+      // =========================================================
+      // TAB 6: 1x24H SOLO
+      // =========================================================
+      function renderTabSolo24() {
+        const q = state.soloSearch.trim();
+        let list = DB.solo24;
+        if (state.soloSex !== 'all') list = list.filter(x => x.sex === state.soloSex);
+        if (q) list = list.filter(x => matchesTokens(x.searchStr, q));
+
+        document.getElementById('soloTableBody').innerHTML = list.map(s => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-mono-num font-bold text-slate-700">${s.pos}</td>
+            <td class="py-2.5 px-3 font-mono-num text-xs text-slate-500">${s.pett}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(s.name)} <span class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded ${s.sex === 'F' ? 'bg-pink-50 text-pink-700' : 'bg-slate-100 text-slate-600'}">${s.sex}</span></td>
+            <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(s.team)}</td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${s.giri}</td>
+            <td class="py-2.5 px-3 text-right font-mono-num font-bold text-slate-900">${fmtIt(s.km, 3)}</td>
+            <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${fmtIt(s.km / 24, 2)} km/h</td>
+          </tr>`).join('');
+      }
+
+      // =========================================================
+      // EVENT LISTENERS
+      // =========================================================
+      document.querySelectorAll('.main-tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab, true)));
+
+      document.getElementById('teamsTableSearch').addEventListener('input', e => { state.teamsSearch = e.target.value; state.teamsPage = 1; renderTeamsTable(); });
+
+      document.getElementById('btnModeSlots').addEventListener('click', () => {
+        state.runnersMode = 'slots'; state.runnersPage = 1;
+        document.getElementById('btnModeSlots').className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
+        document.getElementById('btnModeAthletes').className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
+        document.getElementById('runnersSubtitle').textContent = 'Tutte le 25.140 singole frazioni da 1 ora. Clicca un atleta per la scheda individuale.';
+        renderTabCorridori();
+      });
+      document.getElementById('btnModeAthletes').addEventListener('click', () => {
+        state.runnersMode = 'athletes'; state.runnersPage = 1;
+        document.getElementById('btnModeAthletes').className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
+        document.getElementById('btnModeSlots').className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
+        document.getElementById('runnersSubtitle').textContent = 'Classifica aggregata per atleta nella stessa squadra (include multi-frazione). Clicca un atleta per la scheda.';
+        renderTabCorridori();
+      });
+      document.getElementById('runnersSearchInput').addEventListener('input', e => { state.runnersSearch = e.target.value; state.runnersPage = 1; renderTabCorridori(); });
+      document.getElementById('runnersHourFilter').addEventListener('change', e => { state.runnersHour = e.target.value; state.runnersPage = 1; renderTabCorridori(); });
+      document.getElementById('runnersSexFilter').addEventListener('change', e => { state.runnersSex = e.target.value; state.runnersPage = 1; renderTabCorridori(); });
+
+      document.getElementById('copyTeamLinkBtn').addEventListener('click', () => copyLink(`#team=${state.selectedTeamId}`));
+      document.getElementById('addTeamToCompareBtn').addEventListener('click', () => {
+        if (!state.compareTeamIds.includes(state.selectedTeamId)) {
+          if (state.compareTeamIds.length >= 6) state.compareTeamIds.shift();
+          state.compareTeamIds.push(state.selectedTeamId);
+        }
+        switchTab('confronto', true);
+      });
+      document.getElementById('copyRunnerLinkBtn').addEventListener('click', () => copyLink(`#runner=${encodeURIComponent(state.selectedAthleteKey)}`));
+
+      document.getElementById('presetTop5Btn').addEventListener('click', () => {
+        state.compareTeamIds = DB.teams.slice(0, 5).map(t => t.id);
+        history.replaceState(null, '', `#compare=${state.compareTeamIds.join(',')}`);
+        renderTabConfronto();
+      });
+      document.getElementById('presetAnestethonBtn').addEventListener('click', () => {
+        state.compareTeamIds = ['467', '468', '469', '465', '466', '464'];
+        history.replaceState(null, '', `#compare=${state.compareTeamIds.join(',')}`);
+        renderTabConfronto();
+      });
+      document.getElementById('copyCompareLinkBtn').addEventListener('click', () => copyLink(`#compare=${state.compareTeamIds.join(',')}`));
+
+      document.getElementById('btnCompareCum').addEventListener('click', () => {
+        state.compareMode = 'cumulative';
+        document.getElementById('btnCompareCum').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer';
+        document.getElementById('btnCompareHr').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+        renderTabConfronto();
+      });
+      document.getElementById('btnCompareHr').addEventListener('click', () => {
+        state.compareMode = 'hourly';
+        document.getElementById('btnCompareHr').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer';
+        document.getElementById('btnCompareCum').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+        renderTabConfronto();
+      });
+
+      document.getElementById('soloSearchInput').addEventListener('input', e => { state.soloSearch = e.target.value; renderTabSolo24(); });
+      document.getElementById('soloSexFilter').addEventListener('change', e => { state.soloSex = e.target.value; renderTabSolo24(); });
+
+      initApp();
+    })();
+  </script>
+</body>
+</html>
